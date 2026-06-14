@@ -26,9 +26,11 @@ if(isset($_POST['submit'])) {
 ?>
 
 <!DOCTYPE html>
+
 <html>
 <head>
     <title>Edit Post</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -36,21 +38,31 @@ if(isset($_POST['submit'])) {
 
 <form method="POST">
 
-    Title:<br>
-    <input type="text"
-           name="title"
-           value="<?php echo $row['title']; ?>">
+```
+Title:<br>
 
-    <br><br>
+<input
+    type="text"
+    name="title"
+    value="<?php echo $row['title']; ?>"
+>
 
-    Content:<br>
-    <textarea name="content"><?php echo $row['content']; ?></textarea>
+<br><br>
 
-    <br><br>
+Content:<br>
 
-    <input type="submit"
-           name="submit"
-           value="Update Post">
+<textarea
+    name="content"
+><?php echo $row['content']; ?></textarea>
+
+<br><br>
+
+<input
+    type="submit"
+    name="submit"
+    value="Update Post"
+>
+```
 
 </form>
 

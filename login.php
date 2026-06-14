@@ -36,9 +36,11 @@ if(isset($_POST['login'])) {
 ?>
 
 <!DOCTYPE html>
+
 <html>
 <head>
     <title>Login</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -46,24 +48,32 @@ if(isset($_POST['login'])) {
 
 <form method="POST">
 
-    Username:
-    <input type="text"
-           name="username"
-           required>
+```
+Username:
+<input
+    type="text"
+    name="username"
+    required
+>
 
-    <br><br>
+<br><br>
 
-    Password:
-    <input type="password"
-           name="password"
-           required>
+Password:
+<input
+    type="password"
+    name="password"
+    required
+>
 
-    <br><br>
+<br><br>
 
-    <button type="submit"
-            name="login">
-        Login
-    </button>
+<button
+    type="submit"
+    name="login"
+>
+    Login
+</button>
+```
 
 </form>
 

@@ -5,49 +5,153 @@ if(!isset($_SESSION['user'])) {
     header("Location: login.php");
     exit();
 }
+
 include 'db.php';
 
-$result = $conn->query("SELECT * FROM posts ORDER BY created_at DESC");
+/* Search */
+$search = "";
+
+if(isset($_GET['search'])) {
+    $search = $_GET['search'];
+}
+
+/* Pagination */
+$limit = 5;
+
+$page = isset($_GET['page'])
+    ? (int)$_GET['page']
+    : 1;
+
+$start = ($page - 1) * $limit;
+
+/* Count Total Posts */
+$countQuery = "
+    SELECT COUNT(*) AS total
+    FROM posts
+    WHERE title LIKE '%$search%'
+    OR content LIKE '%$search%'
+";
+
+$countResult = $conn->query($countQuery);
+$countRow = $countResult->fetch_assoc();
+
+$totalPosts = $countRow['total'];
+$totalPages = ceil($totalPosts / $limit);
+
+/* Get Posts */
+$sql = "
+    SELECT *
+    FROM posts
+    WHERE title LIKE '%$search%'
+    OR content LIKE '%$search%'
+    ORDER BY created_at DESC
+    LIMIT $start, $limit
+";
+
+$result = $conn->query($sql);
 ?>
 
 <!DOCTYPE html>
+
 <html>
 <head>
     <title>My Blog</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <h1>My Blog</h1>
+
 <p>
-Welcome,
-<?php echo $_SESSION['user']; ?>
+    Welcome,
+    <?php echo $_SESSION['user']; ?>
 </p>
 
-<a href="logout.php">
-Logout
-</a>
-<a href="create.php">Create New Post</a>
+<a href="logout.php">Logout</a>
+| <a href="create.php">Create New Post</a>
 
 <hr>
 
+<form method="GET">
+
+```
+<input
+    type="text"
+    name="search"
+    placeholder="Search posts..."
+    value="<?php echo $search; ?>"
+>
+
+<button type="submit">
+    Search
+</button>
+```
+
+</form>
+
+<hr>
+
+<?php if($result->num_rows > 0) { ?>
+
+```
 <?php while($row = $result->fetch_assoc()) { ?>
 
-    <h2><?php echo $row['title']; ?></h2>
+    <div class="post">
 
-<p><?php echo $row['content']; ?></p>
+        <h2>
+            <?php echo $row['title']; ?>
+        </h2>
 
-<small><?php echo $row['created_at']; ?></small>
+        <p>
+            <?php echo $row['content']; ?>
+        </p>
 
-<br>
-<a href="edit.php?id=<?php echo $row['id']; ?>">Edit</a>
+        <small>
+            <?php echo $row['created_at']; ?>
+        </small>
 
-<br>
+        <br><br>
 
-<a href="delete.php?id=<?php echo $row['id']; ?>">Delete</a>
+        <a href="edit.php?id=<?php echo $row['id']; ?>">
+            Edit
+        </a>
 
-<br><br>
+        &nbsp;
+
+        <a href="delete.php?id=<?php echo $row['id']; ?>">
+            Delete
+        </a>
+
+    </div>
 
 <?php } ?>
+```
+
+<?php } else { ?>
+
+```
+<p>No posts found.</p>
+```
+
+<?php } ?>
+
+<hr>
+
+<h3>Pages</h3>
+
+<?php
+for($i = 1; $i <= $totalPages; $i++) {
+?>
+
+```
+<a href="?page=<?php echo $i; ?>&search=<?php echo $search; ?>">
+    <?php echo $i; ?>
+</a>
+```
+
+<?php
+}
+?>
 
 </body>
 </html>

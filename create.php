@@ -16,9 +16,11 @@ if(isset($_POST['submit'])){
 ?>
 
 <!DOCTYPE html>
+
 <html>
 <head>
     <title>Create Post</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -26,26 +28,31 @@ if(isset($_POST['submit'])){
 
 <form method="POST">
 
-    <input
-        type="text"
-        name="title"
-        placeholder="Post Title"
-        required
-    >
+```
+<input
+    type="text"
+    name="title"
+    placeholder="Post Title"
+    required
+>
 
-    <br><br>
+<br><br>
 
-    <textarea
-        name="content"
-        placeholder="Post Content"
-        required
-    ></textarea>
+<textarea
+    name="content"
+    placeholder="Post Content"
+    required
+></textarea>
 
-    <br><br>
+<br><br>
 
-    <button type="submit" name="submit">
-        Save Post
-    </button>
+<button
+    type="submit"
+    name="submit"
+>
+    Save Post
+</button>
+```
 
 </form>
 
